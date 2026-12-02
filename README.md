@@ -10,6 +10,7 @@
 
 ## What's new in Remastered
 - Redesigned popup: the Librezam logo as a big listen button, equalizer while listening, result card with cover art, compact history
+- Four interface styles (Settings › Miscellaneous › Style): **Midnight** (default, near-black with a lavender accent, labelled streaming links and a recording progress bar), **Stage** (dark, colours taken from the album art), **Daylight** (light) and **Classic** (the v6 look)
 - Redesigned settings pages, with custom dropdowns, slider, tooltips and dialogs (no default browser widgets)
 - Missing or broken cover art is looked up via the iTunes Search API, with a dimmed-logo fallback
 - Spotify links can open in the Spotify desktop app, falling back to the browser (setting under Streaming Providers)
@@ -37,6 +38,7 @@ This is unofficial project and is not affiliated or supported by *Shazam ltd.*
 * [Song-identifier](https://gitlab.com/losnappas/Song-identifier/-/blob/master/songid-react/src/record.js?ref_type=heads)([Unlicense](https://gitlab.com/losnappas/Song-identifier/-/blob/master/LICENSE?ref_type=heads)) //Algorithm of record audio from DOM Element
 * [Materialize](https://github.com/materializecss/materialize)([MIT](https://github.com/materializecss/materialize/blob/main/LICENSE)) //App interface
 * [Material Symbols & Icons](https://fonts.google.com/icons)([SIL Open Font License](https://openfontlicense.org/)) // App interface
+* [Inter](https://github.com/rsms/inter)([SIL Open Font License](libs/inter/LICENSE)) // Typeface of the Midnight style
 * Apple Music icon source: [Apple Music Identity Guidelines](https://marketing.services.apple/apple-music-identity-guidelines)
 * YouTube icon source: [YouTube Brand Resources](https://brand.youtube/youtube-icon/)
 * Google icon source: [Google Partner Marketing Hub — Branding Guidelines](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/)

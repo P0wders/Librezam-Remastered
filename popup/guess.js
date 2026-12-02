@@ -80,6 +80,7 @@ async function runTabRecognition() {
 
     const captureMethod = await getStorage("captureMethod")
     let tabCaptureAudios = null
+    showAttempts(times)
 
     if (captureMethod === "tabCapture" && typeof chrome !== 'undefined' && chrome.tabCapture) {
         try {
@@ -98,7 +99,7 @@ async function runTabRecognition() {
         await recordAudiosInTab(times)
     }
 
-        for(let backends of backendsMap) {
+        for(let [i, backends] of backendsMap.entries()) {
             showStatus(t("listening"))
             let audios
             
@@ -119,7 +120,7 @@ async function runTabRecognition() {
             }
 
             for(let backend of backends) {
-                let isFound = await getResult(audios, backend)
+                let isFound = await getResult(audios, backend, times[i])
                 if(isFound) {
                     return
                 }
@@ -186,12 +187,13 @@ async function recordFromTabCapture(times) {
     })
 }
 
-async function getResult(audios, backend) {
+async function getResult(audios, backend, clipMs) {
     for(let audio of audios) {
         try{
             showStatus(t("queryingWith", [backend]))
             let result = await Recognize(audio, backend)
             await writeResult(result)
+            showMatchInfo(backend, clipMs)
             await saveHistory(result)
             await writeHistory() // Update history display immediately
             return true
@@ -407,6 +409,8 @@ async function sendMessagePromises(request) {
 }
 
 async function writeResult(result){
+    showMatchInfo(null)
+
     // Cover art + blurred backdrop
     setCover(document.getElementById("coverArt"), result, art => {
         if (art) {
@@ -459,7 +463,11 @@ async function updateStreamingProviders(result) {
                 })
             }
 
-            providerElement.appendChild(img)
+            const name = document.createElement('span')
+            name.className = 'stream-name'
+            name.textContent = STREAMING_PROVIDERS[providerId]?.name ?? providerId
+
+            providerElement.append(img, name)
             streamProviders.appendChild(providerElement)
         }
     })
@@ -477,6 +485,46 @@ async function saveHistory(result){
     histories.push(newItem)
 
     await setStorage("histories", histories)
+}
+
+const BACKEND_NAMES = {
+    shazam: "Shazam",
+    audd: "AudD",
+    acr: "ACRCloud",
+    tencent: "QQ Music",
+    netease: "NetEase",
+}
+
+// "Shazam · 3.5s" under a fresh result (hidden for songs opened from history)
+function showMatchInfo(backend, clipMs) {
+    const el = document.getElementById("matchInfo")
+    if (!backend) {
+        el.textContent = ""
+        return
+    }
+    const name = BACKEND_NAMES[backend] ?? backend
+    el.textContent = clipMs ? `${name} · ${+(clipMs / 1000).toFixed(1)}s` : name
+}
+
+// One bar segment per clip length; each fills while that clip is being recorded
+function showAttempts(times) {
+    const el = document.getElementById("attempts")
+    el.innerHTML = ""
+    let previous = 0
+    for (const time of times) {
+        const length = Math.max(time - previous, 1)
+        const segment = document.createElement("div")
+        segment.className = "attempt"
+        segment.style.flexGrow = String(length)
+        const bar = document.createElement("span")
+        bar.style.animationDuration = `${length}ms`
+        bar.style.animationDelay = `${previous}ms`
+        const label = document.createElement("small")
+        label.textContent = `${+(time / 1000).toFixed(1)}s`
+        segment.append(bar, label)
+        el.appendChild(segment)
+        previous = time
+    }
 }
 
 function showError(msg) {
@@ -534,9 +582,10 @@ async function startMicRecognition() {
         
         // Record from microphone
         let micAudios = await recordFromMicrophone(times)
+        showAttempts(times)
         
         // Try recognition with fallback
-        for(let backends of backendsMap) {
+        for(let [i, backends] of backendsMap.entries()) {
             showStatus(t("listening"))
             let audio = await micAudios.shift()
             if(!audio) {
@@ -545,7 +594,7 @@ async function startMicRecognition() {
             }
 
             for(let backend of backends) {
-                let isFound = await getResult([audio], backend)
+                let isFound = await getResult([audio], backend, times[i])
                 if(isFound) {
                     return
                 }

@@ -19,12 +19,20 @@
     --muted: #98a1b0;
     --faint: #6b7383;
     --danger: #ff7a7a;
+    --on-brand: #ffffff;
+    --brand-hover: #2a7fe6;
+    --brand-soft: rgba(79, 149, 236, 0.18);
+    --brand-ring: rgba(79, 149, 236, 0.35);
+    --brand-focus: rgba(79, 149, 236, 0.25);
+    --overlay: rgba(14, 16, 20, 0.86);
+    --nav-bg: rgba(14, 16, 20, 0.82);
+    --hover: rgba(255, 255, 255, 0.08);
     --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     /* Materialize (M3) tokens */
     --md-sys-color-primary: var(--brand-light);
-    --md-sys-color-on-primary: #ffffff;
-    --md-sys-color-primary-container: rgba(79, 149, 236, 0.16);
+    --md-sys-color-on-primary: var(--on-brand);
+    --md-sys-color-primary-container: var(--brand-soft);
     --md-sys-color-on-primary-container: var(--brand-light);
     --md-sys-color-secondary: var(--brand-light);
     --md-sys-color-on-secondary: #ffffff;
@@ -61,7 +69,7 @@ body.themed::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(14, 16, 20, 0.86);
+    background: var(--overlay);
     backdrop-filter: blur(14px);
     z-index: -1;
     pointer-events: none;
@@ -78,7 +86,7 @@ body.themed nav.navbar .nav-wrapper {
     box-shadow: none !important;
 }
 body.themed nav.navbar {
-    background: rgba(14, 16, 20, 0.82) !important;
+    background: var(--nav-bg) !important;
     backdrop-filter: blur(14px) !important;
     border-bottom: 1px solid var(--line) !important;
 }
@@ -111,7 +119,7 @@ body.themed nav .back_button {
 }
 body.themed nav .back_button:hover {
     transform: none !important;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--hover);
     color: var(--text) !important;
 }
 
@@ -209,7 +217,7 @@ body.themed button.btn {
     border: 0 !important;
     border-radius: 10px !important;
     background: var(--brand) !important;
-    color: #fff !important;
+    color: var(--on-brand) !important;
     font-size: 13px !important;
     font-weight: 600 !important;
     text-transform: none !important;
@@ -217,7 +225,7 @@ body.themed button.btn {
     box-shadow: none !important;
     transition: background 0.15s, transform 0.1s;
 }
-body.themed .btn:hover { background: #2a7fe6 !important; }
+body.themed .btn:hover { background: var(--brand-hover) !important; }
 body.themed .btn:active { transform: scale(0.98); }
 body.themed .btn .material-icons {
     margin: 0 !important;
@@ -254,7 +262,7 @@ body.themed .btn-flat {
     font-weight: 600 !important;
     box-shadow: none !important;
 }
-body.themed .btn-flat:hover { background: rgba(255, 255, 255, 0.08) !important; color: var(--text) !important; }
+body.themed .btn-flat:hover { background: var(--hover) !important; color: var(--text) !important; }
 
 body.themed .reset-section,
 body.themed .open-mode-section {
@@ -341,8 +349,8 @@ body.themed [type="checkbox"].filled-in:checked + span:not(.lever)::after {
     background: var(--brand) !important;
 }
 body.themed [type="checkbox"].filled-in:checked + span:not(.lever)::before {
-    border-right-color: #fff !important;
-    border-bottom-color: #fff !important;
+    border-right-color: var(--on-brand) !important;
+    border-bottom-color: var(--on-brand) !important;
 }
 body.themed [type="radio"]:not(:checked) + span::before,
 body.themed [type="radio"]:not(:checked) + span::after { border-color: var(--faint) !important; }
@@ -394,7 +402,7 @@ body.themed .fallback-backends-list .chip {
 }
 body.themed .fallback-backends-list .chip[data-included="true"] {
     border-color: transparent !important;
-    background: rgba(79, 149, 236, 0.18) !important;
+    background: var(--brand-soft) !important;
     color: var(--brand-light) !important;
 }
 
@@ -410,8 +418,8 @@ body.themed .provider-item {
     font-size: 13px;
 }
 body.themed .provider-item.selected {
-    background: rgba(79, 149, 236, 0.18) !important;
-    border-color: rgba(79, 149, 236, 0.35) !important;
+    background: var(--brand-soft) !important;
+    border-color: var(--brand-ring) !important;
     color: var(--text) !important;
 }
 body.themed .provider-item.available {
@@ -442,7 +450,7 @@ body.themed .bg-opt {
 body.themed .bg-opt.bg-selected,
 body.themed .bg-selected {
     border-color: var(--brand-light) !important;
-    box-shadow: 0 0 0 3px rgba(79, 149, 236, 0.25) !important;
+    box-shadow: 0 0 0 3px var(--brand-focus) !important;
 }
 
 /* ---------- Dialog & toasts ---------- */

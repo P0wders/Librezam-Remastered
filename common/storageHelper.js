@@ -19,7 +19,8 @@ export const Defaults = {
     language: "auto",
     captureMethod: "tabCapture",
     showAutomaticRecognitionNotifications: true,
-    spotifyOpenMode: "app"
+    spotifyOpenMode: "app",
+    uiStyle: "midnight"
 }
 
 export async function getStorage(key) {

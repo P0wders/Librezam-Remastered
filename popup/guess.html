@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <script src="/popup/styleInit.js"></script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <link href="/libs/material-icons/material-icons.css" rel="stylesheet">
         <link href="guess.css" rel="stylesheet">
         <link href="ui.css" rel="stylesheet">
+        <link href="/popup/styles.css" rel="stylesheet">
     </head>
     <body data-state="idle">
         <section id="surfaceContainer">
@@ -44,6 +46,7 @@
                     <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
                 <div id="notification" aria-live="polite"></div>
+                <div id="attempts" aria-hidden="true"></div>
                 <button id="micButton" class="pill">
                     <i class="material-icons">mic</i><span data-i18n="recognizeFromMicrophone">Recognize from Microphone</span>
                 </button>
@@ -57,6 +60,7 @@
                         <div class="result title"></div>
                         <div class="result artist"></div>
                         <div class="result album"></div>
+                        <div id="matchInfo"></div>
                     </div>
                 </div>
                 <div id="streamProvidersContainer">

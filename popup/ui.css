@@ -6,7 +6,7 @@
     --ui-surface: var(--surface, #171a21);
     --ui-surface-2: var(--surface-2, #1f232c);
     --ui-surface-hover: var(--surface-hover, #262b36);
-    --ui-line: rgba(255, 255, 255, 0.13);
+    --ui-line: var(--line-strong, rgba(255, 255, 255, 0.13));
     --ui-text: var(--text, #f1f3f7);
     --ui-muted: var(--muted, #98a1b0);
     --ui-danger: #ff7a7a;
@@ -24,7 +24,7 @@
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--ui-surface-hover); border-radius: 8px; }
 
-::selection { background: rgba(79, 149, 236, 0.35); color: #fff; }
+::selection { background: var(--brand-ring, rgba(79, 149, 236, 0.35)); color: var(--selection-text, #fff); }
 
 :focus { outline: none; }
 :focus-visible {
@@ -174,7 +174,7 @@ input[type="range"].ui-range::-moz-range-track {
     height: 5px;
     border: 0;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--track, rgba(255, 255, 255, 0.12));
 }
 input[type="range"].ui-range::-moz-range-progress {
     height: 5px;
@@ -192,7 +192,7 @@ input[type="range"].ui-range::-moz-range-thumb {
 input[type="range"].ui-range::-webkit-slider-runnable-track {
     height: 5px;
     border-radius: 3px;
-    background: linear-gradient(to right, var(--ui-brand-light) var(--pct), rgba(255, 255, 255, 0.12) var(--pct)) !important;
+    background: linear-gradient(to right, var(--ui-brand-light) var(--pct), var(--track, rgba(255, 255, 255, 0.12)) var(--pct)) !important;
 }
 input[type="range"].ui-range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -252,7 +252,7 @@ input[type="range"].ui-range:active::-webkit-slider-thumb { transform: scale(1.1
     width: 100%;
     max-width: 320px;
     padding: 18px 16px 12px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--line, rgba(255, 255, 255, 0.07));
     border-radius: 14px;
     background: var(--ui-surface-2);
     color: var(--ui-text);
@@ -283,8 +283,8 @@ input[type="range"].ui-range:active::-webkit-slider-thumb { transform: scale(1.1
     font-weight: 600;
     cursor: pointer;
 }
-.ui-dialog-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--ui-text); }
-.ui-dialog-btn.primary { background: var(--ui-brand); color: #fff; }
-.ui-dialog-btn.primary:hover { background: #2a7fe6; }
+.ui-dialog-btn:hover { background: var(--hover, rgba(255, 255, 255, 0.08)); color: var(--ui-text); }
+.ui-dialog-btn.primary { background: var(--ui-brand); color: var(--on-brand, #fff); }
+.ui-dialog-btn.primary:hover { background: var(--brand-hover, #2a7fe6); }
 .ui-dialog-btn.danger { background: rgba(255, 122, 122, 0.16); color: var(--ui-danger); }
 .ui-dialog-btn.danger:hover { background: rgba(255, 122, 122, 0.24); }

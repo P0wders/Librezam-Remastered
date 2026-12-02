@@ -466,5 +466,29 @@
   "spotifyOpenModeBrowser": {
     "message": "Le navigateur",
     "description": "Spotify open mode"
+  },
+  "uiStyle": {
+    "message": "Style",
+    "description": "UI style setting title"
+  },
+  "uiStyleMidnight": {
+    "message": "Minuit (par défaut)",
+    "description": "UI style option: near-black with a lavender accent"
+  },
+  "uiStyleStage": {
+    "message": "Scène",
+    "description": "UI style option: dark, colours taken from the album art"
+  },
+  "uiStyleDaylight": {
+    "message": "Jour",
+    "description": "UI style option: light"
+  },
+  "uiStyleClassic": {
+    "message": "Classique",
+    "description": "UI style option: the original v6 look"
+  },
+  "background": {
+    "message": "Arrière-plan",
+    "description": "Background image section title"
   }
 }
